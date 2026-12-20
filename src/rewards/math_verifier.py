@@ -116,8 +116,9 @@ def has_final_answer(response: str) -> bool:
 
     return bool(
         re.search(
-            r"final\s+answer\s*(?:is|=|:)\s*"
-            r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?",
+            r"final\s+answer\s*:\s*"
+            r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?"
+            r"\s*END",
             response,
             flags=re.IGNORECASE,
         )
