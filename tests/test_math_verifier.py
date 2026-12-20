@@ -48,3 +48,11 @@ def test_no_answer():
 
     assert extract_final_answer(response) is None
     assert not verify_math_answer(response, "10")
+
+
+def test_final_answer_format():
+
+    assert verify_math_answer(
+        "Some reasoning...\nFinal Answer: 72",
+        "72"
+    )
