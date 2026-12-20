@@ -152,7 +152,7 @@ def run_baseline(
 
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
-        torch_dtype=torch.float16,
+        dtype=torch.float16,
     ).to(device)
 
     model.eval()
@@ -360,6 +360,11 @@ def run_baseline(
                     "problem_id":
                         example["problem_id"],
 
+                    "stop_reason":
+                        rollout["stop_reason"],
+
+
+
                     "rollout_id":
                         rollout["rollout_id"],
 
@@ -458,6 +463,7 @@ def run_baseline(
 
                 print(
                     f"  rollout "
+                    f"stop={rollout['stop_reason']} | "
                     f"{rollout['rollout_id']} | "
                     f"length="
                     f"{rollout['response_length']} | "

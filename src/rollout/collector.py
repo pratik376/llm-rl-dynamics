@@ -107,6 +107,8 @@ def collect_single_rollout(
     # 2. Autoregressive rollout
     # ------------------------------------------------
 
+    stop_reason = None
+
     for _ in range(max_new_tokens):
 
         outputs = model(
@@ -259,6 +261,7 @@ def collect_single_rollout(
             )
 
             if stop_fn(current_response):
+                stop_reason = "task_complete"
                 break
 
 
@@ -270,7 +273,11 @@ def collect_single_rollout(
             tokenizer.eos_token_id is not None
             and token_id == tokenizer.eos_token_id
         ):
+            stop_reason = "eos"
             break
+
+    if stop_reason is None:
+        stop_reason = "max_tokens"
 
 
     # ------------------------------------------------
@@ -289,6 +296,8 @@ def collect_single_rollout(
 
     return {
         "prompt": question,
+
+        "stop_reason": stop_reason,
 
         "prompt_length": prompt_length,
 
