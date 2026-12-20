@@ -107,3 +107,18 @@ def math_reward(
         response,
         ground_truth
     ) else 0.0
+
+
+def has_final_answer(response: str) -> bool:
+
+    if not response:
+        return False
+
+    return bool(
+        re.search(
+            r"final\s+answer\s*(?:is|=|:)\s*"
+            r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?",
+            response,
+            flags=re.IGNORECASE,
+        )
+    )
