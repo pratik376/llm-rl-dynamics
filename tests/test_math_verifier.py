@@ -1,3 +1,5 @@
+import re
+
 from src.rewards.math_verifier import (
     extract_final_answer,
     verify_math_answer,
@@ -55,4 +57,18 @@ def test_final_answer_format():
     assert verify_math_answer(
         "Some reasoning...\nFinal Answer: 72",
         "72"
+    )
+
+def has_final_answer(response: str) -> bool:
+
+    if not response:
+        return False
+
+    return bool(
+        re.search(
+            r"final\s+answer\s*(?:is|=|:)\s*"
+            r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?",
+            response,
+            flags=re.IGNORECASE,
+        )
     )
