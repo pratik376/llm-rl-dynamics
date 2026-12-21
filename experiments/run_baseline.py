@@ -14,7 +14,10 @@ from src.rewards.math_verifier import (
     has_final_answer,
     verify_math_answer,
 )
-from src.rollout.collector import collect_rollouts
+
+from src.rollout.collector_cached import (
+    collect_rollouts_cached,
+)
 from src.rollout.rescorer import rescore_response
 
 
@@ -232,7 +235,7 @@ def run_baseline(
             # Generate group
             # ------------------------------------------
 
-            rollouts = collect_rollouts(
+            rollouts =collect_rollouts_cached (
                 model=model,
                 tokenizer=tokenizer,
                 question=prompt,
@@ -240,7 +243,7 @@ def run_baseline(
                 max_new_tokens=max_new_tokens,
                 temperature=temperature,
                 top_p=top_p,
-                stop_fn=None,
+        
             )
 
 
