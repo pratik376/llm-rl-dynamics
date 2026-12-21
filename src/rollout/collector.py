@@ -78,7 +78,6 @@ def collect_single_rollout(
     # ------------------------------------------------
     # 1. Tokenize prompt
     # ------------------------------------------------
-
     messages = [
         {
             "role": "user",
@@ -86,12 +85,15 @@ def collect_single_rollout(
         }
     ]
 
-    prompt_ids = tokenizer.apply_chat_template(
+    encoded = tokenizer.apply_chat_template(
         messages,
         tokenize=True,
         add_generation_prompt=True,
         return_tensors="pt",
-    ).to(device)
+        return_dict=True,
+    )
+
+    prompt_ids = encoded["input_ids"].to(device)
 
     current_ids = prompt_ids.clone()
 
