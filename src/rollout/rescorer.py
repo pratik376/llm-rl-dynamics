@@ -15,12 +15,19 @@ def rescore_response(
     # 1. Tokenize prompt
     # -----------------------------
 
-    encoded = tokenizer(
-        question,
-        return_tensors="pt",
-    )
+    messages = [
+    {
+        "role": "user",
+        "content": question,
+    }
+    ]
 
-    prompt_ids = encoded["input_ids"].to(device)
+    prompt_ids = tokenizer.apply_chat_template(
+    messages,
+    tokenize=True,
+    add_generation_prompt=True,
+    return_tensors="pt",
+    ).to(device)
 
     prompt_len = prompt_ids.shape[-1]
 
