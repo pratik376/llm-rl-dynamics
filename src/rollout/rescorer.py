@@ -31,6 +31,8 @@ def rescore_response(
 
     prompt_ids = encoded["input_ids"].to(device)
 
+    prompt_len = prompt_ids.shape[-1]
+
     # -----------------------------
     # 2. Response token IDs
     # -----------------------------

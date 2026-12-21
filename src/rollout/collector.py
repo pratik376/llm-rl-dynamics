@@ -95,6 +95,8 @@ def collect_single_rollout(
 
     prompt_ids = encoded["input_ids"].to(device)
 
+    
+
     current_ids = prompt_ids.clone()
 
     prompt_length = prompt_ids.shape[-1]
