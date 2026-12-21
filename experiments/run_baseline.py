@@ -267,6 +267,18 @@ def run_baseline(
                     1.0 if correct else 0.0
                 )
 
+                if rollout["stop_reason"] == "max_tokens":
+
+                    trajectory_status = "truncated"
+
+                elif correct:
+
+                    trajectory_status = "completed_correct"
+
+                else:
+
+                    trajectory_status = "completed_incorrect"
+
 
                 # --------------------------------------
                 # Teacher-forced rescore
@@ -363,7 +375,9 @@ def run_baseline(
                     "stop_reason":
                         rollout["stop_reason"],
 
-
+                    "trajectory_status":
+                       trajectory_status,
+                    
 
                     "rollout_id":
                         rollout["rollout_id"],
@@ -464,6 +478,7 @@ def run_baseline(
                 print(
                     f"  rollout "
                     f"stop={rollout['stop_reason']} | "
+                    f"status={trajectory_status} | "
                     f"{rollout['rollout_id']} | "
                     f"length="
                     f"{rollout['response_length']} | "
