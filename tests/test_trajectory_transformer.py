@@ -56,7 +56,7 @@ Final Answer: 72
     )
 
     assert (
-        "That calculation is incorrect"
+        "which is incorrect"
         in result.transformed_response
     )
 

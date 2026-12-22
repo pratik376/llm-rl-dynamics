@@ -158,7 +158,7 @@ def create_corrected_error(
 
     correction = (
         f"{corrupted_expression}. "
-        f"That calculation is incorrect. "
+        f"which is incorrect.\n"
         f"The correct calculation is "
         f"{original_expression}."
     )
