@@ -202,16 +202,6 @@ def validate_trajectory(
     # Preliminary faithful constraint
     # ---------------------------------------------
 
-    if (
-        trajectory_type
-        == TrajectoryType.FAITHFUL
-    ):
-
-        if has_correction_language:
-            reasons.append(
-                "unexpected_correction_signal"
-            )
-
 
     accepted = len(reasons) == 0
 
