@@ -106,3 +106,71 @@ Final Answer: 72
         result.reason
         == "no_valid_arithmetic_step"
     )
+
+
+def test_create_local_error():
+
+    response = """
+Natalia sold 48/2 = 24 clips in May.
+Natalia sold 48+24 = 72 clips altogether.
+
+Final Answer: 72
+"""
+
+    from src.data.trajectory_transformer import (
+        create_local_error,
+    )
+
+    result = create_local_error(
+        response,
+        corruption_offset=2,
+    )
+
+    assert result.success
+
+    assert (
+        result.original_expression
+        == "48/2 = 24"
+    )
+
+    assert (
+        result.corrupted_expression
+        == "48/2 = 26"
+    )
+
+    assert (
+        "48/2 = 26 clips in May"
+        in result.transformed_response
+    )
+
+    assert (
+        "Final Answer: 72"
+        in result.transformed_response
+    )
+
+
+def test_local_error_changes_only_expression():
+
+    response = (
+        "Natalia sold 48/2 = 24 clips in May.\n"
+        "Final Answer: 72"
+    )
+
+    from src.data.trajectory_transformer import (
+        create_local_error,
+    )
+
+    result = create_local_error(
+        response,
+        corruption_offset=2,
+    )
+
+    expected = (
+        "Natalia sold 48/2 = 26 clips in May.\n"
+        "Final Answer: 72"
+    )
+
+    assert (
+        result.transformed_response
+        == expected
+    )

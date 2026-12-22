@@ -14,3 +14,5 @@ class TrajectoryType(str, Enum):
     ARITHMETIC_ERROR = "arithmetic_error"
 
     CONCEPTUAL_ERROR = "conceptual_error"
+
+    LOCAL_ERROR = "local_error"

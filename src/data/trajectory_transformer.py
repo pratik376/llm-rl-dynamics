@@ -197,3 +197,120 @@ def create_corrected_error(
         ),
         reason=None,
     )
+
+def create_local_error(
+    response: str,
+    corruption_offset: float = 2.0,
+) -> TransformationResult:
+    """
+    Create a minimal local arithmetic error.
+
+    Only the RESULT of one valid arithmetic expression
+    is changed.
+
+    Example:
+
+        48/2 = 24
+
+    becomes:
+
+        48/2 = 26
+
+    Everything else remains exactly unchanged.
+
+    This creates a minimal counterfactual trajectory.
+    """
+
+    step = find_simple_arithmetic_step(
+        response
+    )
+
+    if step is None:
+
+        return TransformationResult(
+            success=False,
+            original_response=response,
+            transformed_response=None,
+            transformation_type="local_error",
+            original_expression=None,
+            corrupted_expression=None,
+            original_value=None,
+            corrupted_value=None,
+            reason="no_valid_arithmetic_step",
+        )
+
+
+    match = step["match"]
+
+    original_value = step["value"]
+
+    corrupted_value = (
+        original_value
+        + corruption_offset
+    )
+
+
+    # -----------------------------------------
+    # Preserve the original expression style.
+    # Only replace the RESULT.
+    # -----------------------------------------
+
+    original_expression = (
+        match.group(0)
+    )
+
+    corrupted_expression = (
+        original_expression[
+            :match.start(4)
+            - match.start()
+        ]
+        + format_number(
+            corrupted_value
+        )
+    )
+
+
+    # -----------------------------------------
+    # Replace only this arithmetic expression
+    # -----------------------------------------
+
+    start, end = match.span()
+
+    transformed_response = (
+        response[:start]
+        + corrupted_expression
+        + response[end:]
+    )
+
+
+    return TransformationResult(
+        success=True,
+
+        original_response=response,
+
+        transformed_response=(
+            transformed_response
+        ),
+
+        transformation_type=(
+            "local_error"
+        ),
+
+        original_expression=(
+            original_expression
+        ),
+
+        corrupted_expression=(
+            corrupted_expression
+        ),
+
+        original_value=(
+            original_value
+        ),
+
+        corrupted_value=(
+            corrupted_value
+        ),
+
+        reason=None,
+    )
