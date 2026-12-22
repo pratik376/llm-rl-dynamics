@@ -6,16 +6,49 @@ def gsm8k_to_canonical(
     ground_truth: str,
 ) -> str:
     """
-    Convert a GSM8K reference solution into a canonical
-    trajectory ending with exactly one Final Answer line.
+    Convert GSM8K reference solution into clean,
+    human-readable reasoning.
+
+    Removes:
+        <<expression=result>>
+        #### final-answer markers
     """
 
-    # Remove GSM8K's final-answer marker.
+    reasoning = reference_solution
+
+
+    # -----------------------------------------
+    # Remove GSM8K calculator annotations
+    #
+    # Example:
+    #
+    # 48/2 = <<48/2=24>>24
+    #
+    # becomes:
+    #
+    # 48/2 = 24
+    # -----------------------------------------
+
+    reasoning = re.sub(
+        r"<<[^<>]+>>",
+        "",
+        reasoning,
+    )
+
+
+    # -----------------------------------------
+    # Remove GSM8K final answer marker
+    # -----------------------------------------
+
     reasoning = re.sub(
         r"\s*####\s*[-+]?\d*\.?\d+\s*$",
         "",
-        reference_solution,
-    ).strip()
+        reasoning,
+    )
+
+
+    reasoning = reasoning.strip()
+
 
     return (
         reasoning
