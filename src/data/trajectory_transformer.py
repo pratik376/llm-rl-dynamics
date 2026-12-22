@@ -314,3 +314,54 @@ def create_local_error(
 
         reason=None,
     )
+
+
+
+def replace_final_answer(
+    response: str,
+    wrong_answer: float,
+) -> str:
+    """
+    Replace only the explicit final answer.
+
+    All reasoning before the final-answer line
+    remains unchanged.
+
+    Example:
+
+        Final Answer: 72
+
+    becomes:
+
+        Final Answer: 74
+    """
+
+    wrong_answer_str = format_number(
+        wrong_answer
+    )
+
+    pattern = re.compile(
+        r"(Final\s+Answer\s*:\s*)"
+        r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?",
+        flags=re.IGNORECASE,
+    )
+
+    matches = list(
+        pattern.finditer(response)
+    )
+
+    if len(matches) != 1:
+
+        raise ValueError(
+            "Expected exactly one explicit "
+            "Final Answer declaration."
+        )
+
+
+    return pattern.sub(
+        lambda match:
+            match.group(1)
+            + wrong_answer_str,
+        response,
+        count=1,
+    )
