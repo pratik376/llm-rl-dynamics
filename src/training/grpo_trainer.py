@@ -380,6 +380,11 @@ def grpo_training_step(
         set_to_none=True
     )
 
+    if not torch.isfinite(loss):
+        raise RuntimeError(
+            "GRPO loss became non-finite."
+        )
+
     loss.backward()
 
     grad_norm = torch.nn.utils.clip_grad_norm_(
@@ -388,6 +393,21 @@ def grpo_training_step(
     )
 
     optimizer.step()
+    bad_params = []
+
+    for name, param in model.named_parameters():
+
+        if not torch.isfinite(param).all():
+            bad_params.append(name)
+
+    if bad_params:
+
+        raise RuntimeError(
+            "Optimizer produced non-finite "
+            f"parameters. First: {bad_params[0]}"
+        )
+
+
 
 
     diagnostics[

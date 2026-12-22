@@ -96,7 +96,7 @@ def main():
         AutoModelForCausalLM
         .from_pretrained(
             MODEL_NAME,
-            dtype=torch.float16,
+            dtype=torch.float32,
         )
         .to("cuda")
     )
@@ -175,7 +175,7 @@ def main():
 
     optimizer = torch.optim.AdamW(
         model.parameters(),
-        lr=1e-6,
+        lr=1e-7,
     )
 
 
